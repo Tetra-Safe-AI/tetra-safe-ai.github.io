@@ -31,6 +31,7 @@ a{color:#d9b68b;text-underline-offset:4px}a:hover{color:#fff2da}a:focus-visible{
 @media(min-width:700px){.has-art .artwork{display:block}.has-art .composition{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 @media(max-width:699px){.composition{padding-top:12vw;padding-bottom:12vw}.logo{width:min(65vw,300px)}.brand{letter-spacing:.18em}.rule{width:60%}}
 .delta{color:var(--bronze)}.topnav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 26px;padding:20px 16px;border-bottom:1px solid #8b755335}.topnav a{text-decoration:none}.details{width:min(100% - 40px,950px);margin:0 auto 40px;line-height:1.65;font-size:1.1rem}.details section{padding:25px 0;border-top:1px solid #8b755335}.details h2{font-weight:400;color:var(--bronze)}.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;padding:24px}.actions a{border:1px solid var(--bronze);padding:12px 20px;text-decoration:none;border-radius:4px}html{scroll-behavior:smooth}h1{font-size:clamp(1.8rem,4vw,4rem)}
+.logo{width:min(80vw,480px);height:auto;filter:none;border-radius:4px;margin:0 auto 8px}.composition{padding-top:clamp(20px,3vw,45px)}
 </style>
 </head>
 <body>
@@ -38,23 +39,14 @@ a{color:#d9b68b;text-underline-offset:4px}a:hover{color:#fff2da}a:focus-visible{
 <main>
 <section id="home" class="hero" aria-label="Tetra Safe AI">
 <div class="composition">
-<svg class="logo" viewBox="0 0 540 285" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-<defs><linearGradient id="stone" x2="0.8" y2="1"><stop stop-color="#e6d6bf"/><stop offset=".58" stop-color="#b5a28c"/><stop offset="1" stop-color="#877764"/></linearGradient><linearGradient id="bronze" x2=".6" y2="1"><stop stop-color="#e5b579"/><stop offset=".55" stop-color="#b58148"/><stop offset="1" stop-color="#76502e"/></linearGradient></defs>
-<g stroke="#e6d4b9" stroke-width="1.3" stroke-linejoin="round">
-<path fill="url(#stone)" d="M15 270 A255 255 0 0 1 55 133 L176 205 A111 111 0 0 0 159 270Z"/>
-<path fill="url(#stone)" d="M61 124 A255 255 0 0 1 175 33 L229 166 A111 111 0 0 0 182 197Z"/>
-<path fill="url(#bronze)" d="M181 13 Q270 -9 359 13 L312 166 Q270 149 228 166Z"/>
-<path fill="url(#stone)" d="M365 33 A255 255 0 0 1 479 124 L358 197 A111 111 0 0 0 311 166Z"/>
-<path fill="url(#stone)" d="M485 133 A255 255 0 0 1 525 270 L381 270 A111 111 0 0 0 364 205Z"/>
-</g></svg>
-<p class="brand">TETRA SAFE AI</p>
+<img class="logo" src="logo.webp" alt="Tetra Safe AI — seven-stone arch with bronze keystone" width="480" height="480">
 <hr class="rule">
 <h1>Artificial Intelligence <span class="delta">Δ</span> Engineered Authority</h1>
 <p class="description">Engineering systems that establish what is permitted<br class="desktop-break"> before allowing consequential actions to occur.</p>
 <hr class="rule">
 <p class="principles">Independent research. Enforceable boundaries. Verifiable results.</p>
 </div>
-<img class="artwork" src="hero.webp" alt="" onload="this.parentElement.classList.add('has-art')" onerror="this.remove()">
+
 </section>
 </main>
 <div class="actions"><a href="#demonstrations">See the demonstrations</a><a href="#contact">Discuss a pilot</a></div>
