@@ -32,6 +32,7 @@ a{color:#d9b68b;text-underline-offset:4px}a:hover{color:#fff2da}a:focus-visible{
 @media(max-width:699px){.composition{padding-top:12vw;padding-bottom:12vw}.logo{width:min(65vw,300px)}.brand{letter-spacing:.18em}.rule{width:60%}}
 .delta{color:var(--bronze)}.topnav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 26px;padding:20px 16px;border-bottom:1px solid #8b755335}.topnav a{text-decoration:none}.details{width:min(100% - 40px,950px);margin:0 auto 40px;line-height:1.65;font-size:1.1rem}.details section{padding:25px 0;border-top:1px solid #8b755335}.details h2{font-weight:400;color:var(--bronze)}.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;padding:24px}.actions a{border:1px solid var(--bronze);padding:12px 20px;text-decoration:none;border-radius:4px}html{scroll-behavior:smooth}h1{font-size:clamp(1.8rem,4vw,4rem)}
 .logo{width:min(80vw,480px);height:auto;filter:none;border-radius:4px;margin:0 auto 8px}.composition{padding-top:clamp(20px,3vw,45px)}
+.copy-email{font:inherit;font-size:.85em;color:var(--ivory);background:transparent;border:1px solid var(--bronze);border-radius:4px;padding:4px 10px;margin:4px 0 4px 10px;cursor:pointer}.copy-email:hover{background:#cf9d6220}.copy-email:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}.copy-status{font-size:.85em;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -56,11 +57,24 @@ a{color:#d9b68b;text-underline-offset:4px}a:hover{color:#fff2da}a:focus-visible{
 <section id="research"><h2>Research</h2><p>Our public technical records document experiments, evidence and limitations. <a href="https://github.com/Tetra-Safe-AI">GitHub research</a> · <a href="https://medium.com/@stephengettel">Published writing</a></p></section>
 <section id="demonstrations"><h2>Demonstrations</h2><p><a href="https://github.com/Tetra-Safe-AI/TetraSafe-Keystone-Review-Demo">Public research and experimental demonstrations</a></p></section>
 <section id="about"><h2>About</h2><p>Tetra Safe AI is an independent research and development venture founded by Stephen Gettel, bringing principles from manufacturing and systems design to autonomous AI architecture.</p></section>
-<section id="contact"><h2>Contact</h2><p>For consulting, collaboration and pilot inquiries, contact Tetra Safe AI directly.</p><p>Email: <a href="mailto:tetrasafeai@gmail.com">tetrasafeai@gmail.com</a><br>LinkedIn: <a href="https://www.linkedin.com/in/stephengettel/">Stephen Gettel</a></p></section>
+<section id="contact"><h2>Contact</h2><p>For consulting, collaboration and pilot inquiries, contact Tetra Safe AI directly.</p><p>Email: <a href="mailto:tetrasafeai@gmail.com">tetrasafeai@gmail.com</a><button type="button" class="copy-email" id="copy-email" hidden>Copy email address</button> <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span><br>LinkedIn: <a href="https://www.linkedin.com/in/stephengettel/">Stephen Gettel</a></p></section>
 </div>
 <footer>
 <nav aria-label="Public research links"><a href="https://github.com/Tetra-Safe-AI">Public research on GitHub</a><a href="https://medium.com/@stephengettel">Writing on Medium</a></nav>
 <div>Tetra Safe AI &middot; Independent research and development</div>
 </footer>
+<script>
+const copyEmail=document.getElementById('copy-email');
+const emailStatus=document.getElementById('copy-status');
+copyEmail.addEventListener('click',async()=>{
+  try {
+    await navigator.clipboard.writeText('tetrasafeai@gmail.com');
+    emailStatus.textContent='Email address copied.';
+  } catch {
+    emailStatus.textContent='Please select and copy the email address manually.';
+  }
+});
+copyEmail.hidden=false;
+</script>
 </body>
 </html>
