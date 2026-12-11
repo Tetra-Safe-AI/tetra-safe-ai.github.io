@@ -31,4 +31,8 @@ function show(o){$('result').dataset.kind=o.kind;$('status').textContent=({COMPL
 function history(){const el=$('log');el.replaceChildren();if(!state.history.length){const p=document.createElement('p');p.className='small';p.textContent='Your transactions will appear here.';el.append(p);return}for(const e of [...state.history].reverse()){const row=document.createElement('div');row.className='entry';const title=document.createElement('strong');title.textContent=e.description+' · '+e.kind;const p=document.createElement('p');p.textContent=e.headline+' Money moved: '+e.effect+'.';row.append(title,p);el.append(row)}}
 $('run').addEventListener('click',()=>{const raw=$('amount').value.trim();const cents=/^\d+(\.\d{1,2})?$/.test(raw)?Math.round(Number(raw)*100):NaN;const req={account:$('account').value,operation:$('operation').value,amount:cents,destination:$('destination').value,fault:$('fault').value};const o=simulate(state,req);show(o);if(o.kind!=='INPUT')state.history.push({...o,description:names[req.operation]+' '+money(req.amount)+' · '+req.account+(req.operation==='transfer'?' → '+req.destination:'')});refresh();history()});
 $('reset').addEventListener('click',()=>{state=initial();$('account').value='A';$('operation').value='withdraw';$('amount').value='50.00';$('fault').value='none';$('faulthelp').textContent=tips.none;choices();history();show({kind:'READY',headline:'The bank is ready.',explanation:'Choose an action and press Run transaction. No real money is involved.',effect:'Not yet',record:'Not yet',lesson:'A safe system must know whether it is allowed to act and whether the result is established. A pause can be safer than guessing.'})});choices();
-</script></body></html>
+</script>
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a2846f1cdc134570b6811aa445a80c7a"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body></html>
