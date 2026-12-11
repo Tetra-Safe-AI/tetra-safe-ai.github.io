@@ -59,4 +59,8 @@ for(const id of inputs)$(id).addEventListener('change',render);
 $('equal').addEventListener('click',()=>{if(failed>=0)return;$('topo-delay').value=$('flat-delay').value;$('topo-cap').value=$('flat-cap').value;render()});
 $('defaults').addEventListener('click',()=>{if(failed>=0)return;for(const [id,v] of Object.entries({'demand':3,'flat-delay':5,'flat-cap':1,'topo-delay':3,'topo-cap':2}))$(id).value=String(v);render()});
 function measurements(){const [p,be,ge,bw,gw]=data[Number($('rate').value)];for(const [key,v] of Object.entries({be,ge,bw,gw})){$(key+'-bar').style.width=v+'%';$(key+'-val').textContent=v.toFixed(1)+'%'}$('ratio').textContent='At modeled failure probability '+p.toFixed(3)+', the reported efficiency ratio is '+(ge/be).toFixed(2)+'×. The animation above does not change or reproduce this dataset.';}$('rate').addEventListener('change',measurements);render();measurements();
-</script></body></html>
+</script>
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a2846f1cdc134570b6811aa445a80c7a"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body></html>
